@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 import { 
   Cpu, 
@@ -22,8 +23,19 @@ import {
   PlayCircle,
   Square,
   Monitor,
-  Settings
+  Settings,
+  SkipForward,
+  Palette,
+  Sun,
+  Clock,
+  Shield
 } from 'lucide-react';
+import { UnifiedProcessingPipeline } from './UnifiedProcessingPipeline';
+import { SceneDetectionProcessor } from '../algorithms/scene-detection/SceneDetectionProcessor';
+import { DeOldifyColorizer } from '../algorithms/colorization/DeOldifyColorizer';
+import { HDRToneMappingProcessor } from '../algorithms/hdr/HDRToneMappingProcessor';
+import { TemporalConsistencyProcessor } from '../algorithms/temporal-consistency/TemporalConsistencyProcessor';
+import { FastDVDNetDenoiser } from '../algorithms/denoising/FastDVDNetDenoiser';
 
 // Configure transformers.js
 env.allowLocalModels = false;

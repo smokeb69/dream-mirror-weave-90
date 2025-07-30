@@ -25,9 +25,18 @@ import {
   Clock,
   Upload,
   Link2,
-  Heart
+  Heart,
+  SkipForward,
+  Sun
 } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { EmotionalLooper } from './EmotionalLooper';
+import { UnifiedProcessingPipeline } from './UnifiedProcessingPipeline';
+import { SceneDetectionProcessor } from '../algorithms/scene-detection/SceneDetectionProcessor';
+import { DeOldifyColorizer } from '../algorithms/colorization/DeOldifyColorizer';
+import { HDRToneMappingProcessor } from '../algorithms/hdr/HDRToneMappingProcessor';
+import { TemporalConsistencyProcessor } from '../algorithms/temporal-consistency/TemporalConsistencyProcessor';
+import { FastDVDNetDenoiser } from '../algorithms/denoising/FastDVDNetDenoiser';
 import { toast } from 'sonner';
 
 interface SimpleVideoEnhancerProps {

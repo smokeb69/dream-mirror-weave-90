@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   Monitor, 
   Play, 
@@ -15,9 +16,19 @@ import {
   Eye,
   Volume2,
   Maximize,
-  Download
+  Download,
+  SkipForward,
+  Sun,
+  Clock,
+  Shield
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { UnifiedProcessingPipeline } from './UnifiedProcessingPipeline';
+import { SceneDetectionProcessor } from '../algorithms/scene-detection/SceneDetectionProcessor';
+import { DeOldifyColorizer } from '../algorithms/colorization/DeOldifyColorizer';
+import { HDRToneMappingProcessor } from '../algorithms/hdr/HDRToneMappingProcessor';
+import { TemporalConsistencyProcessor } from '../algorithms/temporal-consistency/TemporalConsistencyProcessor';
+import { FastDVDNetDenoiser } from '../algorithms/denoising/FastDVDNetDenoiser';
 
 interface StreamEnhancementSettings {
   colorBoost: number;
@@ -180,15 +191,15 @@ export const NetflixStreamEnhancer = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Monitor className="w-5 h-5 text-red-500" />
-            Netflix Stream Enhancer
+            Netflix Stream Enhancer - Advanced Processing Suite
             <Badge variant="outline" className="bg-red-100 text-red-700">
-              Live Enhancement
+              AI-Powered
             </Badge>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">
-            Capture and enhance any streaming content in real-time. Perfect for Netflix, Disney+, Prime Video, and more.
+            Professional-grade streaming enhancement with scene detection, AI colorization, HDR tone mapping, temporal consistency, and advanced denoising.
           </p>
           
           {/* Capture Controls */}
@@ -247,6 +258,59 @@ export const NetflixStreamEnhancer = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Advanced Enhancement Tools */}
+      {capturedStream && (
+        <Tabs defaultValue="pipeline" className="w-full">
+          <TabsList className="grid w-full grid-cols-6">
+            <TabsTrigger value="pipeline">Pipeline</TabsTrigger>
+            <TabsTrigger value="scene">
+              <SkipForward className="w-4 h-4 mr-1" />
+              Scene
+            </TabsTrigger>
+            <TabsTrigger value="colorize">
+              <Palette className="w-4 h-4 mr-1" />
+              Color
+            </TabsTrigger>
+            <TabsTrigger value="hdr">
+              <Sun className="w-4 h-4 mr-1" />
+              HDR
+            </TabsTrigger>
+            <TabsTrigger value="temporal">
+              <Clock className="w-4 h-4 mr-1" />
+              Temporal
+            </TabsTrigger>
+            <TabsTrigger value="denoise">
+              <Shield className="w-4 h-4 mr-1" />
+              Denoise
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="pipeline" className="space-y-4">
+            <UnifiedProcessingPipeline />
+          </TabsContent>
+
+          <TabsContent value="scene" className="space-y-4">
+            <SceneDetectionProcessor />
+          </TabsContent>
+
+          <TabsContent value="colorize" className="space-y-4">
+            <DeOldifyColorizer />
+          </TabsContent>
+
+          <TabsContent value="hdr" className="space-y-4">
+            <HDRToneMappingProcessor />
+          </TabsContent>
+
+          <TabsContent value="temporal" className="space-y-4">
+            <TemporalConsistencyProcessor />
+          </TabsContent>
+
+          <TabsContent value="denoise" className="space-y-4">
+            <FastDVDNetDenoiser />
+          </TabsContent>
+        </Tabs>
+      )}
 
       {/* Enhancement Settings */}
       {capturedStream && (
