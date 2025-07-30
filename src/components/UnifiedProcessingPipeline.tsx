@@ -1,5 +1,9 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { RIFEInterpolator } from '@/algorithms/rife/RIFEInterpolator';
+import { RealESRGANUpscaler } from '@/algorithms/realesrgan/RealESRGANUpscaler';
+import { FastLLVEProcessor } from '@/algorithms/fastllve/FastLLVEProcessor';
+import { FAVERQualityAssessment } from '@/algorithms/faver/FAVERQualityAssessment';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
